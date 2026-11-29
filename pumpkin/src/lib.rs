@@ -8,9 +8,6 @@ use pumpkin_plugin_api::{
     permission::{Permission, PermissionDefault},
     permissions, register_plugin,
 };
-use std::{sync::OnceLock, time::Instant};
-
-static STARTED: OnceLock<Instant> = OnceLock::new();
 
 pub struct FastfetchPlugin;
 
@@ -36,8 +33,6 @@ impl Plugin for FastfetchPlugin {
     }
 
     fn on_load(&self, context: Context) -> pumpkin_plugin_api::Result<()> {
-        STARTED.set(Instant::now()).ok();
-
         let _ = context.register_permission(&Permission {
             node: "pumpkin_fastfetch:command.fastfetch".into(),
             description: "Allows use of /fastfetch".into(),
@@ -50,8 +45,7 @@ impl Plugin for FastfetchPlugin {
 
         let names = vec!["fastfetch".to_string(), "ff".to_string()];
         context.register_command(
-            Command::new(&names, "Show a fastfetch-style server summary")
-                .execute(FastfetchHandler { data_folder }),
+            Command::new(&names, "Show a fastfetch-style server summary").execute(FastfetchHandler),
             "pumpkin_fastfetch:command.fastfetch",
         );
 
@@ -60,9 +54,7 @@ impl Plugin for FastfetchPlugin {
     }
 }
 
-struct FastfetchHandler {
-    data_folder: String,
-}
+struct FastfetchHandler;
 
 impl CommandHandler for FastfetchHandler {
     fn handle(
@@ -71,8 +63,7 @@ impl CommandHandler for FastfetchHandler {
         server: Server,
         _args: ConsumedArgs,
     ) -> Result<i32, CommandError> {
-        let started = STARTED.get().copied();
-        let lines = format::summary(&server, &self.data_folder, started);
+        let lines = format::summary(&server);
         for line in lines {
             sender.send_message(line);
         }

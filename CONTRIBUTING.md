@@ -39,6 +39,9 @@ plugin.
 - The shared JSON shape is defined in `core/schema.md`. A change to that shape
   must update the config, all shell/PowerShell collectors, and both plugin
   readers in the same commit.
+- The in-game output is defined by `core/display.md` and `core/display-fixture.json`.
+  Both renderers must produce the exact fixture output; do not add a line to one
+  platform without adding the same line to the other.
 - `core/sysinfo-watcher.sh` and `core/sysinfo-watcher.ps1` must stay in step with
   the one-shot collectors; both write `host.json` atomically.
 - Paper: Paper API 26.3, api-version 1.21; permission `minefetch.use` is granted
@@ -46,7 +49,8 @@ plugin.
 - Pumpkin: permission `pumpkin_fastfetch:command.fastfetch` is allowed by
   default; the server whitelist remains the access control.
 - Test with a real `host.json` fixture from `core/`; both plugins' host display
-  depends entirely on that one file.
+  depends entirely on that one file. The pure renderer tests use
+  `core/display-fixture.json` to prove the two implementations stay 1:1.
 
 ## Before opening a PR
 

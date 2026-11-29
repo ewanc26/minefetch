@@ -10,8 +10,10 @@ Pumpkin/WASM port of Minefetch. It reads the shared host snapshot written by
 
 Permission: `pumpkin_fastfetch:command.fastfetch` (default: allow).
 
-The command replies to the sender with a styled Minefetch summary (Host/Server
-sections, TPS/MSPT, support links).
+The command replies to the sender with the shared styled Minefetch summary:
+`Host` and `Server` sections in the exact order, labels, colours, and footer
+defined by [`core/display.md`](../core/display.md). It has no Pumpkin-only lines
+such as `MSPT`; unsupported Paper fields render as `unavailable`.
 
 ## Build
 

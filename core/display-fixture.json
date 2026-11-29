@@ -1,0 +1,43 @@
+{
+  "values": {
+    "os": "macOS Golden Gate 27.2.1 (26B131)",
+    "kernel": "Darwin 27.2.0 arm64",
+    "cpu": "Apple M4 (10 cores) @ 4.46 GHz",
+    "memory": "17.5 GiB / 24.0 GiB (73%)",
+    "disk": "396.6 GiB / 460.4 GiB (86%)",
+    "uptime": "9d 2h 13m",
+    "packages": "229",
+    "version": "Paper 1.21.8",
+    "java": "26.0.1 (Homebrew)",
+    "players": "1/6",
+    "server_memory": "512.0 MiB / 1.0 GiB (50%)",
+    "tps": 19.8,
+    "plugins": "5 loaded",
+    "cores": "10"
+  },
+  "expected_lines": [
+    "═══ Minefetch ═══",
+    "",
+    "Host",
+    "  OS:       macOS Golden Gate 27.2.1 (26B131)",
+    "  Kernel:   Darwin 27.2.0 arm64",
+    "  CPU:      Apple M4 (10 cores) @ 4.46 GHz",
+    "  RAM:      17.5 GiB / 24.0 GiB (73%)",
+    "  Disk:     396.6 GiB / 460.4 GiB (86%)",
+    "  Uptime:   9d 2h 13m",
+    "  Packages: 229",
+    "",
+    "Server",
+    "  Version:  Paper 1.21.8",
+    "  Java:     26.0.1 (Homebrew)",
+    "  Players:  1/6",
+    "  Memory:   512.0 MiB / 1.0 GiB (50%)",
+    "  TPS:      19.8",
+    "  Plugins:  5 loaded",
+    "  Cores:    10",
+    "",
+    "═══════════════",
+    "Support:  Ko-fi: https://ko-fi.com/ewancroft",
+    "  GitHub Sponsors: https://github.com/sponsors/ewanc26"
+  ]
+}
