@@ -171,7 +171,8 @@ fn parse_fastfetch(value: Value) -> BTreeMap<String, String> {
     }
 
     if let Some(uptime) = modules.get("Uptime") {
-        if let Some(seconds) = number(uptime, &["uptime"]) {
+        if let Some(milliseconds) = number(uptime, &["uptime"]) {
+            let seconds = milliseconds / 1000;
             set(&mut values, "uptime", &human_duration(seconds));
         }
     }
@@ -267,7 +268,7 @@ mod tests {
         let json = r#"[
             {"type":"OS","result":{"prettyName":"macOS Golden Gate 27.2.1 (26B131)","name":"macOS","version":"27.2.1","buildID":"26B131"}},
             {"type":"Kernel","result":{"name":"Darwin","release":"27.2.0","architecture":"arm64"}},
-            {"type":"Uptime","result":{"uptime":"90061"}},
+            {"type":"Uptime","result":{"uptime":"90061000"}},
             {"type":"CPU","result":{"cpu":"Apple M4","cores":{"physical":10},"frequency":{"max":4464}}},
             {"type":"Memory","result":{"total":25769803776,"used":12884901888}},
             {"type":"Disk","result":[{"mountpoint":"/","bytes":{"total":2147483648,"free":1073741824}}]}

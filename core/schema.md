@@ -15,7 +15,7 @@ It is a JSON array of module objects. Each object has a `type` string and a
 | --- | --- |
 | `OS` | `prettyName` (preferred), or `name`/`id`, `version`, `buildID` |
 | `Kernel` | `name`, `release`, `architecture` |
-| `Uptime` | `uptime` in seconds |
+| `Uptime` | `uptime` in milliseconds |
 | `CPU` | `cpu`, `cores.physical`, `frequency.max` |
 | `Memory` | `total`, `used` in bytes |
 | `Disk` | array; `mountpoint`, `bytes.total`, `bytes.free` or `bytes.used` |
@@ -46,7 +46,7 @@ removes it and rewrites `host.json` using the same fastfetch configuration.
 [
   { "type": "OS", "result": { "prettyName": "macOS Golden Gate 27.2.1 (26B131)", "name": "macOS", "version": "27.2.1", "buildID": "26B131" } },
   { "type": "Kernel", "result": { "name": "Darwin", "release": "27.2.0", "architecture": "arm64" } },
-  { "type": "Uptime", "result": { "uptime": 718592 } },
+  { "type": "Uptime", "result": { "uptime": 718592000 } },
   { "type": "CPU", "result": { "cpu": "Apple M4", "cores": { "physical": 10 }, "frequency": { "max": 4464 } } },
   { "type": "Memory", "result": { "total": 25769803776, "used": 12884901888 } },
   { "type": "Disk", "result": [

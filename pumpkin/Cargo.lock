@@ -226,7 +226,7 @@ dependencies = [
 
 [[package]]
 name = "pumpkin_fastfetch"
-version = "1.4.0"
+version = "1.4.1"
 dependencies = [
  "pumpkin-plugin-api",
  "serde_json",
