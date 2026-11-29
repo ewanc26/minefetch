@@ -59,7 +59,7 @@ class MinefetchCommand(private val plugin: MinefetchPlugin) : CommandExecutor {
             }
         } else {
             lines.add(Component.text("  Host: ", labelColor)
-                .append(Component.text("No host info available (run update-sysinfo.sh)", dimColor)))
+                .append(Component.text("No host info available (run core/update-sysinfo.sh)", dimColor)))
         }
 
         lines.add(Component.empty())

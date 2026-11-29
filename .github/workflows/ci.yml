@@ -13,10 +13,13 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
-    name: build
+  build-paper:
+    name: build paper
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: paper
     steps:
       - uses: actions/checkout@v7
 
@@ -29,3 +32,23 @@ jobs:
 
       - name: Build and shadow jar
         run: ./gradlew build --no-daemon --console=plain
+
+  build-pumpkin:
+    name: build pumpkin
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: pumpkin
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-wasip2
+
+      - name: Test host build
+        run: cargo test --target x86_64-unknown-linux-gnu
+
+      - name: Build WASM plugin
+        run: cargo build --release --target wasm32-wasip2
