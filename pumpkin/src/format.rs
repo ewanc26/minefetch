@@ -102,9 +102,11 @@ pub fn summary(server: &Server, _data_folder: &str, started: Option<Instant>) ->
     lines.push(blank());
     lines.push(section("Server", &p));
     lines.push(kv("Version", &sys.pumpkin_version, &p));
+    lines.push(kv("Java", "N/A (Pumpkin)", &p));
     lines.push(kv("Players", &players, &p));
     lines.push(kv_tps(tps, &p));
     lines.push(kv("MSPT", &format!("{:.1}", server.get_mspt()), &p));
+    lines.push(kv("Plugins", "N/A (Pumpkin)", &p));
     if let Some(cores) = sys.cpu_count {
         lines.push(kv("Cores", &cores.to_string(), &p));
     }
