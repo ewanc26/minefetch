@@ -73,20 +73,9 @@ impl CommandHandler for FastfetchHandler {
     ) -> Result<i32, CommandError> {
         let started = STARTED.get().copied();
         let lines = format::summary(&server, &self.data_folder, started);
-
-        if sender.is_console() {
-            for line in lines {
-                sender.send_message(line);
-            }
-        } else {
-            // TextComponent is a WASM resource handle without Clone; rebuild per recipient.
-            for player in server.get_all_players() {
-                for line in format::summary(&server, &self.data_folder, started) {
-                    player.send_system_message(line, false);
-                }
-            }
+        for line in lines {
+            sender.send_message(line);
         }
-
         Ok(1)
     }
 }
