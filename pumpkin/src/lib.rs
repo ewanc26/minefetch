@@ -7,7 +7,6 @@ use pumpkin_plugin_api::{
     commands::CommandHandler,
     permission::{Permission, PermissionDefault},
     permissions, register_plugin,
-    text::TextComponent,
 };
 use std::{sync::OnceLock, time::Instant};
 
@@ -74,17 +73,9 @@ impl CommandHandler for FastfetchHandler {
     ) -> Result<i32, CommandError> {
         let started = STARTED.get().copied();
         let lines = format::summary(&server, &self.data_folder, started);
-
-        if sender.is_console() {
-            for line in lines {
-                sender.send_message(TextComponent::text(&line));
-            }
-        } else {
-            for line in lines {
-                server.broadcast(&line);
-            }
+        for line in lines {
+            sender.send_message(line);
         }
-
         Ok(1)
     }
 }
