@@ -5,7 +5,8 @@ The Paper/Kotlin implementation of Minefetch. It adds `/minefetch` (alias
 
 This is one half of the [Minefetch monorepo](../README.md). It reads the same
 host snapshot as the [Pumpkin plugin](../pumpkin/README.md), produced by
-[`core/`](../core/README.md).
+[`core/`](../core/README.md), and renders the exact same in-game summary defined
+by [`core/display.md`](../core/display.md).
 
 - Permission: `minefetch.use` (granted to everyone by default).
 - Built against Paper API 26.3 and declares `api-version` 1.21.

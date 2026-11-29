@@ -7,14 +7,15 @@ Minefetch has two server implementations:
 - [`paper/`](paper/README.md) — Paper/Kotlin plugin with `/minefetch` (alias `/sysinfo`).
 - [`pumpkin/`](pumpkin/README.md) — Pumpkin/WASM plugin with `/fastfetch` (alias `/ff`).
 
-Both read the same `host.json` produced by [`core/`](core/README.md), so host
-facts are collected, validated, and formatted from one shared source.
+Both read the same `host.json` produced by [`core/`](core/README.md) and render
+the exact same in-game summary, defined by [`core/display.md`](core/display.md)
+and asserted by both test suites.
 
 ## Layout
 
 | Path | Purpose |
 | --- | --- |
-| `core/` | Shared fastfetch config, collector scripts, watcher, and [schema](core/schema.md) |
+| `core/` | Shared fastfetch config, collector scripts, watcher, [schema](core/schema.md), and [display contract](core/display.md) |
 | `paper/` | Paper plugin, Gradle project, and install scripts |
 | `pumpkin/` | Pumpkin WASM plugin and runtime launcher |
 
@@ -49,8 +50,9 @@ PATH="$HOME/.cargo/bin:$PATH" cargo test
 PATH="$HOME/.cargo/bin:$PATH" cargo build --release --target wasm32-wasip2
 ```
 
-CI builds both implementations. See each implementation's README for deployment
-details.
+CI runs both test suites against `core/display-fixture.json`, then builds both
+implementations. A display mismatch fails CI. See each implementation's README
+for deployment details.
 
 ## Contributing
 
