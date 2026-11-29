@@ -1,0 +1,20 @@
+[package]
+name = "pumpkin_fastfetch"
+version = "0.1.0"
+edition = "2024"
+authors = ["ewan"]
+description = "Fastfetch-style host summary command for Pumpkin"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+pumpkin-plugin-api = "0.2.1"
+serde_json = "1"
+wit-bindgen = "0.62"
+tracing = "0.1"
+
+[profile.release]
+lto = true
+strip = "debuginfo"
+codegen-units = 1

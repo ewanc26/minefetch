@@ -4,7 +4,7 @@
 # plugin creates one (triggered by a player's /minefetch command), this watcher
 # deletes the trigger and regenerates host.json with fresh fastfetch output.
 #
-# Usage:  .\scripts\sysinfo-watcher.ps1 [[-SysinfoDir] <string>]
+# Usage:  .\core\sysinfo-watcher.ps1 [[-SysinfoDir] <string>]
 
 param(
     [string]$SysinfoDir = "C:\ProgramData\Minecraft\sysinfo"

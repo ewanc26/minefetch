@@ -131,7 +131,8 @@ class SysInfoReader(private val path: String) {
         val disk = findMainDisk(disks) ?: return Triple("", "", "")
         val bytes = disk.optJSONObject("bytes") ?: return Triple("", "", "")
         val total = bytes.optLong("total", 0)
-        val used = bytes.optLong("used", 0)
+        val free = bytes.optLong("free", -1)
+        val used = if (bytes.has("used")) bytes.optLong("used", 0) else if (free >= 0) total - free else 0
         val percent = if (total > 0) "${used * 100 / total}%" else ""
         return Triple(formatBytes(used), formatBytes(total), percent)
     }

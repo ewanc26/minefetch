@@ -8,7 +8,7 @@
     <array>
         <string>/bin/bash</string>
         <string>-c</string>
-        <string>/Volumes/Storage/Developer/Git/minefetch/scripts/update-sysinfo.sh</string>
+        <string>"$HOME/Developer/Git/minefetch/core/update-sysinfo.sh"</string>
     </array>
     <key>StartInterval</key>
     <integer>300</integer>

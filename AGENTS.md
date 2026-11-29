@@ -4,9 +4,13 @@ Guidance for AI coding agents working in **minefetch**.
 
 ## Project overview
 
-A Paper plugin that shows host system information in-game with `/minefetch` (alias `/sysinfo`).
+A multi-platform plugin suite that shows host system information in-game. Both
+implementations read one shared fastfetch snapshot from `core/`.
 
-- Language: Kotlin
+- `core/` — shared snapshot config, collectors, watcher, and schema
+- `paper/` — Paper/Kotlin plugin (`/minefetch`, alias `/sysinfo`)
+- `pumpkin/` — Pumpkin/WASM plugin (`/fastfetch`, alias `/ff`)
+- Languages: Kotlin, Rust
 - Default branch: main
 
 ## Working rules

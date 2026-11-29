@@ -1,23 +1,56 @@
 # Minefetch
 
-A Paper plugin that shows host system information in-game with `/minefetch` (alias `/sysinfo`).
+Host system information for Minecraft servers, from one shared snapshot core.
 
-- Permission: `minefetch.use` (granted to everyone by default).
-- Built against Paper API 26.3 and declares `api-version` 1.21.
+Minefetch has two server implementations:
 
-## Host information
+- [`paper/`](paper/README.md) — Paper/Kotlin plugin with `/minefetch` (alias `/sysinfo`).
+- [`pumpkin/`](pumpkin/README.md) — Pumpkin/WASM plugin with `/fastfetch` (alias `/ff`).
 
-The plugin does not query the host itself. `scripts/update-sysinfo.sh` (macOS and Linux) or `scripts/update-sysinfo.ps1` (Windows) captures fastfetch output into a shared directory. That directory is mounted into the Minecraft container at `/sysinfo/host.json`, which the plugin reads. Run the script periodically or schedule it. `scripts/sysinfo-watcher.sh` and `scripts/minefetch-launchd.plist` are also included.
+Both read the same `host.json` produced by [`core/`](core/README.md), so host
+facts are collected, validated, and formatted from one shared source.
+
+## Layout
+
+| Path | Purpose |
+| --- | --- |
+| `core/` | Shared fastfetch config, collector scripts, watcher, and [schema](core/schema.md) |
+| `paper/` | Paper plugin, Gradle project, and install scripts |
+| `pumpkin/` | Pumpkin WASM plugin and runtime launcher |
+
+## Shared host snapshot
+
+Neither plugin queries the host directly. Run `core/update-sysinfo.sh` (macOS or
+Linux) or `core/update-sysinfo.ps1` (Windows) to write a canonical fastfetch
+JSON document to `<sysinfo-dir>/host.json`. Mount or copy that file where the
+server can read it:
+
+- Paper: `/sysinfo/host.json` inside the server container.
+- Pumpkin: `<runtime>/plugins/data/pumpkin_fastfetch/host.json`.
+
+`core/sysinfo-watcher.sh` and `core/sysinfo-watcher.ps1` regenerate the file
+when a plugin creates a `.refresh` trigger. The exact contract is documented in
+[`core/schema.md`](core/schema.md).
 
 ## Building
 
-Requires a JDK. The Gradle wrapper is included:
+Paper requires a JDK:
 
-```
+```sh
+cd paper
 ./gradlew build
 ```
 
-`scripts/install.sh [plugins-dir]` builds the plugin and copies it into a server's plugins folder.
+Pumpkin requires the `wasm32-wasip2` Rust target:
+
+```sh
+cd pumpkin
+PATH="$HOME/.cargo/bin:$PATH" cargo test
+PATH="$HOME/.cargo/bin:$PATH" cargo build --release --target wasm32-wasip2
+```
+
+CI builds both implementations. See each implementation's README for deployment
+details.
 
 ## Contributing
 
