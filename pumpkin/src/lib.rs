@@ -7,7 +7,6 @@ use pumpkin_plugin_api::{
     commands::CommandHandler,
     permission::{Permission, PermissionDefault},
     permissions, register_plugin,
-    text::TextComponent,
 };
 use std::{sync::OnceLock, time::Instant};
 
@@ -77,11 +76,14 @@ impl CommandHandler for FastfetchHandler {
 
         if sender.is_console() {
             for line in lines {
-                sender.send_message(TextComponent::text(&line));
+                sender.send_message(line);
             }
         } else {
-            for line in lines {
-                server.broadcast(&line);
+            // TextComponent is a WASM resource handle without Clone; rebuild per recipient.
+            for player in server.get_all_players() {
+                for line in format::summary(&server, &self.data_folder, started) {
+                    player.send_system_message(line, false);
+                }
             }
         }
 

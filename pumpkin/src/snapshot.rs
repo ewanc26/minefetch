@@ -10,6 +10,7 @@ const HOST_FILE: &str = "host.json";
 
 static HOST: LazyLock<RwLock<BTreeMap<String, String>>> =
     LazyLock::new(|| RwLock::new(BTreeMap::new()));
+static DATA_FOLDER: LazyLock<RwLock<String>> = LazyLock::new(|| RwLock::new(String::new()));
 
 /// Loads the shared Minefetch host snapshot.
 ///
@@ -17,23 +18,30 @@ static HOST: LazyLock<RwLock<BTreeMap<String, String>>> =
 /// plugins consume. Missing or malformed snapshots only hide individual fields;
 /// the command still works with Pumpkin's live host API values.
 pub fn init(data_folder: &str) {
-    let normalized = data_folder.replace('\\', "/");
-    let path = PathBuf::from(normalized).join(HOST_FILE);
+    *DATA_FOLDER.write().unwrap_or_else(|e| e.into_inner()) = data_folder.replace('\\', "/");
+    reload();
+}
+
+/// Reloads the snapshot from the configured data folder.
+pub fn reload() {
+    let folder = DATA_FOLDER.read().unwrap_or_else(|e| e.into_inner()).clone();
+    if folder.is_empty() {
+        return;
+    }
+    let path = PathBuf::from(folder).join(HOST_FILE);
 
     match fs::read_to_string(&path) {
         Ok(text) => match serde_json::from_str::<Value>(&text) {
             Ok(value) => {
                 let parsed = parse_fastfetch(value);
-                let count = parsed.len();
                 *HOST.write().unwrap_or_else(|e| e.into_inner()) = parsed;
-                tracing::info!(path = %path.display(), fields = count, "loaded shared host snapshot");
             }
             Err(err) => {
                 tracing::warn!(path = %path.display(), error = %err, "invalid shared host snapshot");
             }
         },
         Err(err) => {
-            tracing::warn!(path = %path.display(), error = %err, "shared host snapshot unavailable");
+            tracing::debug!(path = %path.display(), error = %err, "shared host snapshot unavailable");
         }
     }
 }
