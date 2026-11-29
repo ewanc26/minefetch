@@ -157,8 +157,9 @@ class SysInfoReader(private val path: String) {
 
     private fun parseUptime(map: Map<String, Any>): String {
         val uptime = map["Uptime"] as? JSONObject ?: return UNAVAILABLE
-        val seconds = uptime.optLong("uptime", 0)
-        if (seconds <= 0) return UNAVAILABLE
+        val milliseconds = uptime.optLong("uptime", 0)
+        if (milliseconds <= 0) return UNAVAILABLE
+        val seconds = milliseconds / 1000
         val days = seconds / 86_400
         val hours = (seconds % 86_400) / 3_600
         val minutes = (seconds % 3_600) / 60
