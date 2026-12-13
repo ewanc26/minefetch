@@ -1,6 +1,7 @@
 package uk.ewancroft.minefetch
 
 import uk.ewancroft.minefetch.command.MinefetchCommand
+import uk.ewancroft.minefetch.support.SupportNotice
 import uk.ewancroft.minefetch.util.HostInfo
 import uk.ewancroft.minefetch.util.SysInfoReader
 import uk.ewancroft.minefetch.util.UpdateChecker
@@ -17,6 +18,7 @@ class MinefetchPlugin : JavaPlugin() {
 
     override fun onEnable() {
         sysInfoReader = SysInfoReader("/sysinfo/host.json")
+        SupportNotice.maybeLog(dataFolder, { logger.info(it) })
         val cmd = getCommand("minefetch") ?: return
         cmd.setExecutor(MinefetchCommand(this))
         UpdateChecker(this, "ewanc26", "Minefetch").checkAsync()

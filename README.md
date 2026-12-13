@@ -58,6 +58,14 @@ for deployment details.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Support
+
+If you find this project useful, consider supporting its development:
+
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-30363D?style=for-the-badge&logo=github&logoColor=white)](https://github.com/sponsors/ewanc26)
+
+The server console shows this link at most once every 180 days. To turn it off, set `opted_out=true` in `plugins/Minefetch/support-notice.properties` (Paper). The Pumpkin plugin does not show it.
+
 ## Licence
 
 See [LICENSE](LICENSE) for the licence terms.
