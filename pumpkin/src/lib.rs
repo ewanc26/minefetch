@@ -32,7 +32,7 @@ impl Plugin for FastfetchPlugin {
         }
     }
 
-    fn on_load(&self, context: Context) -> pumpkin_plugin_api::Result<()> {
+    async fn on_load(&self, context: Context) -> pumpkin_plugin_api::Result<()> {
         let _ = context.register_permission(&Permission {
             node: "pumpkin_fastfetch:command.fastfetch".into(),
             description: "Allows use of /fastfetch".into(),
@@ -46,8 +46,9 @@ impl Plugin for FastfetchPlugin {
         let names = vec!["fastfetch".to_string(), "ff".to_string()];
         context.register_command(
             Command::new(&names, "Show a fastfetch-style server summary").execute(FastfetchHandler),
-            "pumpkin_fastfetch:command.fastfetch",
-        );
+            "pumpkin_fastfetch:command.fastfetch".into(),
+        )
+        .await;
 
         tracing::info!("pumpkin_fastfetch loaded");
         Ok(())
@@ -57,7 +58,7 @@ impl Plugin for FastfetchPlugin {
 struct FastfetchHandler;
 
 impl CommandHandler for FastfetchHandler {
-    fn handle(
+    async fn handle(
         &self,
         sender: CommandSender,
         server: Server,
