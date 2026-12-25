@@ -3,6 +3,8 @@
 Pumpkin/WASM port of Minefetch. It reads the shared host snapshot written by
 `core/update-sysinfo.sh` and adds live Pumpkin server stats.
 
+Built against `pumpkin-plugin-api` 0.3.0, which targets Pumpkin for Minecraft 26.4.
+
 ## Command
 
 - `/fastfetch`
