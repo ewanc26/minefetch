@@ -14,7 +14,7 @@ repositories {
 
 dependencies {
     compileOnly 'io.papermc.paper:paper-api:26.3.build.277-stable'
-    implementation 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.4.21'
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.5.0'
     implementation 'org.json:json:20260814'
     testImplementation 'io.papermc.paper:paper-api:26.3.build.277-stable'
     testImplementation 'junit:junit:4.13.2'
