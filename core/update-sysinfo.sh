@@ -21,7 +21,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 case "$(uname -s)" in
     Darwin)  DEFAULT_SYSINFO_DIR="/Volumes/Storage/Server/MC/sysinfo" ;;
     Linux)   DEFAULT_SYSINFO_DIR="${MC_SYSINFO_DIR:-/var/opt/minecraft/sysinfo}" ;;
-    *)       echo "Unsupported OS. For Windows, use: powershell .\scripts\update-sysinfo.ps1"
+    *)       echo "Unsupported OS. For Windows, use: powershell .\core\update-sysinfo.ps1"
              exit 1 ;;
 esac
 
