@@ -6,12 +6,12 @@
 # deletes the trigger and regenerates host.json with fresh fastfetch output.
 #
 # Usage:
-#   ./scripts/sysinfo-watcher.sh [sysinfo-dir]
+#   ./core/sysinfo-watcher.sh [sysinfo-dir]
 #
 # Platform defaults:
 #   macOS:  /Volumes/Storage/Server/MC/sysinfo
 #   Linux:  /var/opt/minecraft/sysinfo
-#   Windows: .\scripts\sysinfo-watcher.ps1
+#   Windows: .\core\sysinfo-watcher.ps1
 
 set -euo pipefail
 
