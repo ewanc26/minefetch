@@ -4,12 +4,12 @@
 # Run this periodically (or set up a scheduled task) to refresh the system info
 # that the /minefetch in-game command displays.
 #
-# Usage:  ./scripts/update-sysinfo.sh [sysinfo-dir] [config-path]
+# Usage:  ./core/update-sysinfo.sh [sysinfo-dir] [config-path]
 #
 # Platform defaults:
 #   macOS:  /Volumes/Storage/Server/MC/sysinfo
 #   Linux:  /var/opt/minecraft/sysinfo
-#   Windows: .\scripts\update-sysinfo.ps1
+#   Windows: .\core\update-sysinfo.ps1
 #
 # The output is written to a shared directory that gets mounted into the
 # Minecraft container at /sysinfo/host.json.
